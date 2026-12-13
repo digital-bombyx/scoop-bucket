@@ -1,0 +1,42 @@
+{
+    "version": "0.1.0",
+    "description": "Open-source on-demand antivirus and incident triage tool for Windows: YARA, ClamAV and persistence checks",
+    "homepage": "https://github.com/digital-bombyx/smoky",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "Reports, quarantine and the signature databases are kept in %LOCALAPPDATA%\\smoky, so they survive updates.",
+        "Run the system check (triage) as administrator to see everything."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/digital-bombyx/smoky/releases/download/v0.1.0/smoky-0.1.0-portable-x64.zip",
+            "hash": "4db733e534a92efdfc29411fa0fc8a24f2db60d5cec9c69d8836a5e1d9905a9f"
+        }
+    },
+    "pre_install": [
+        "# The 'portable' marker keeps data next to the exe; Scoop puts every version in a new folder,",
+        "# so without it data goes to %LOCALAPPDATA%\\smoky and survives updates",
+        "Remove-Item \"$dir\\portable\" -Force -ErrorAction SilentlyContinue"
+    ],
+    "bin": "smoky-cli.exe",
+    "shortcuts": [
+        [
+            "smoky.exe",
+            "smoky"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/digital-bombyx/smoky"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/digital-bombyx/smoky/releases/download/v$version/smoky-$version-portable-x64.zip",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt",
+                    "regex": "$sha256\\s+$basename"
+                }
+            }
+        }
+    }
+}
