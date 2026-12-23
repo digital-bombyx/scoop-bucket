@@ -1,5 +1,5 @@
 {
-    "version": "0.5.1",
+    "version": "0.6.0",
     "description": "Open-source on-demand antivirus and incident triage tool for Windows: YARA, ClamAV and persistence checks",
     "homepage": "https://github.com/digital-bombyx/smoky",
     "license": "GPL-3.0-only",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/digital-bombyx/smoky/releases/download/v0.5.1/smoky-0.5.1-portable-x64.zip",
-            "hash": "12e412e8c700ac0d7a853b798a9f27022da1897988cfb2e7b13783c89acdc7bb"
+            "url": "https://github.com/digital-bombyx/smoky/releases/download/v0.6.0/smoky-0.6.0-portable-x64.zip",
+            "hash": "774851a8eaaf16e7db3775933bbbebdb1fad9ebeb4be78dd378d875eb1588261"
         }
     },
     "pre_install": [
